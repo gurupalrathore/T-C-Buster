@@ -370,6 +370,10 @@ class TestFlaskEndpoints:
         from api.index import app as vercel_app
 
         client = vercel_app.test_client()
+        assert client.get("/").status_code == 200
+        assert client.get("/assets/css/style.css").status_code == 200
+        assert client.get("/assets/js/app.js").status_code == 200
+
         resp = client.get("/api/health")
         assert resp.status_code == 200
         assert resp.get_json()["status"] == "ok"
