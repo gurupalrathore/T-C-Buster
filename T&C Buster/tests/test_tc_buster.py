@@ -365,3 +365,11 @@ class TestFlaskEndpoints:
         data = resp.get_json()
         assert data["file"]["filename"] == "demo.docx"
         assert len(data["result"]["risk_flags"]) >= 1
+
+    def test_vercel_entrypoint_exports_flask_app(self) -> None:
+        from api.index import app as vercel_app
+
+        client = vercel_app.test_client()
+        resp = client.get("/api/health")
+        assert resp.status_code == 200
+        assert resp.get_json()["status"] == "ok"
