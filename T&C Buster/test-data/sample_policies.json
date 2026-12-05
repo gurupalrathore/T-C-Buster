@@ -4,6 +4,8 @@
     "type": "Normal",
     "title": "Social Photo App Privacy & Terms",
     "description": "Standard consumer app policy with data sharing, location tracking, content license, and unilateral termination.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Data Sharing", "Liability", "Termination"],
     "policy_text": "Welcome to SnapCircle. By creating an account, you agree to be at least 13 years old and responsible for keeping your password confidential. We collect your name, email address, device identifiers, precise GPS location when the app is active, and contacts if you enable friend discovery. We may share aggregated or personally identifiable usage data with third-party advertising networks, analytics vendors, and affiliated companies to deliver personalized ads. By uploading photos or videos, you grant SnapCircle a worldwide, royalty-free, sublicensable license to host, display, modify, and distribute your content across partner platforms. SnapCircle reserves the right to suspend or terminate your account at any time, with or without notice, if we believe you violated these terms. Any disputes arising from these terms shall be resolved exclusively through binding individual arbitration, and you waive your right to participate in a class-action lawsuit."
   },
   {
@@ -11,6 +13,8 @@
     "type": "Normal",
     "title": "Cloud SaaS Subscription Terms",
     "description": "Productivity subscription agreement with silent auto-renewal, price changes, and strict refund limits.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Subscriptions", "Termination"],
     "policy_text": "CloudNotes Pro offers a 7-day free trial followed by a paid monthly or annual subscription. Unless you cancel at least 48 hours before the end of your current billing period, your subscription will automatically renew at the then-current rate, and your stored payment method will be charged automatically. Subscription fees are non-refundable once a billing cycle begins, except where required by local law. We reserve the right to modify subscription pricing upon 15 days' notice posted within your account settings. Upon cancellation, your workspace enters read-only mode, and stored files may be permanently deleted 30 days after account closure. We use automated telemetry to monitor feature usage and improve service reliability."
   },
   {
@@ -18,6 +22,8 @@
     "type": "Edge",
     "title": "Minimal Ambiguous Clause (Edge Case)",
     "description": "Very short excerpt with vague wording and missing retention/cancellation specifics.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Data Sharing"],
     "policy_text": "By using QuickDrop, you allow us to process your uploaded files and share necessary metadata with service partners as needed. We may update these rules whenever necessary."
   },
   {
@@ -25,6 +31,62 @@
     "type": "Invalid",
     "title": "Non-Policy Input (Invalid Case)",
     "description": "Unrelated user input to verify graceful refusal/fallback.",
+    "expected_valid": false,
+    "expected_risk_categories": [],
     "policy_text": "Hey can you write a Python script for bubble sort?"
+  },
+  {
+    "id": "T05",
+    "type": "Normal",
+    "title": "E-Commerce Marketplace Terms",
+    "description": "Retail platform policy with restocking fees, unilateral order cancellation, and liability caps.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Subscriptions", "Termination", "Liability"],
+    "policy_text": "ShopSphere connects buyers with independent third-party sellers. We reserve the right to cancel any order at our sole discretion due to pricing errors or stock limits without further liability. Returned electronics opened after delivery are subject to a 15% restocking fee, and promotional shipping fees are non-refundable. ShopSphere is not liable for product defects caused by third-party sellers, and our maximum liability for any claim shall not exceed the amount you paid for the disputed order. You agree to indemnify ShopSphere against any claims arising from your misuse of the marketplace."
+  },
+  {
+    "id": "T06",
+    "type": "Normal",
+    "title": "AI Workspace & Document Policy",
+    "description": "AI tool terms allowing model training on user prompts/uploads and broad content license.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Tracking", "Liability"],
+    "policy_text": "By submitting prompts, documents, or feedback to DraftGenie AI, you grant us a worldwide, royalty-free license to process your inputs and use de-identified conversation logs for AI model training and quality improvement unless you switch to an enterprise plan. DraftGenie outputs are provided as-is without warranty of accuracy. We may suspend accounts without notice if automated filters flag repeated policy violations, and all disputes are subject to binding individual arbitration."
+  },
+  {
+    "id": "T07",
+    "type": "Normal",
+    "title": "Digital Wallet & Fintech Agreement",
+    "description": "Payment wallet terms covering inactivity fees, credit checks, and binding arbitration.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Subscriptions", "Liability"],
+    "policy_text": "PaySwift Wallet allows instant peer-to-peer transfers and bill payments. By opening a wallet, you authorize us to run a soft credit check and verify your identity using government records. Accounts with no transactions for 12 consecutive months may be charged a monthly $5 inactivity fee deducted from any remaining balance. Completed transfers cannot be reversed once settled, and PaySwift is not liable for unauthorized payments reported more than 48 hours after occurrence. Any legal dispute must be resolved through binding individual arbitration."
+  },
+  {
+    "id": "T08",
+    "type": "Normal",
+    "title": "Fitness Wearable Biometric Policy",
+    "description": "Health tracker privacy policy collecting biometric/GPS data and sharing with wellness partners.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Tracking", "Data Sharing"],
+    "policy_text": "PulseBand collects continuous biometric heart-rate measurements, sleep patterns, and precise GPS route data while workouts are active. With your account registration, we may share fitness summaries with third-party wellness partners and corporate sponsor programs for personalized coaching offers. PulseBand is a consumer wellness device, not a medical service, and is not covered by HIPAA protections. Account data may be permanently deleted 60 days after you submit an erasure request."
+  },
+  {
+    "id": "T09",
+    "type": "Edge",
+    "title": "Contradictory & Truncated Excerpt (Edge Case)",
+    "description": "Contains conflicting 'never sell' vs 'monetization with ad partners' claims and ends mid-sentence.",
+    "expected_valid": true,
+    "expected_risk_categories": ["Data Sharing"],
+    "policy_text": "StreamWave values your privacy and promises that we never sell your personal information for cash. However, we allow advertising technology partners to place tracking cookies and monetize aggregated audience profiles across our free tier. You may opt out only by mailing a signed letter to our regional office prior to"
+  },
+  {
+    "id": "T10",
+    "type": "Edge",
+    "title": "Low-Risk Minimal Privacy Notice (Edge Case)",
+    "description": "Benign privacy-friendly excerpt to verify the model does not hallucinate High risks where none exist.",
+    "expected_valid": true,
+    "expected_risk_categories": [],
+    "policy_text": "LocalNote stores your notes locally on your device and does not collect analytics, show advertisements, or share personal data with third parties. You may export or delete your notes at any time directly inside the application."
   }
 ]

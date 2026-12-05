@@ -1,76 +1,81 @@
 # T&C Buster — AI-Powered Terms and Conditions Simplifier (Problem C18)
 
-> **Release Status:** `v0.1.0-alpha` — Initial Placeholder & Interactive Overview Release
+> **Release Status:** `v1.0.0` — Live OpenAI 3-Step Prompt Chaining, Multi-Format Upload & Verification Release
 > **Course:** SCSE4041 Prompt Engineering Mini Project
 
-An accessible web tool designed for ordinary users to paste lengthy Terms of Service or Privacy Policies and receive a **plain-language summary**, **evidence-backed risk flags**, **structured output**, and a **human accuracy verification checklist**.
+An accessible web application designed for ordinary users to paste or upload lengthy Terms of Service and Privacy Policies and receive a **plain-language summary**, **inline highlighted risky clauses**, **structured JSON / Markdown / PDF outputs**, and a **human accuracy verification checklist**.
 
 ---
 
-## Live Prototype Link
+## Core Capabilities
 
-- **Deployed Preview (Placeholder):** `[Add your GitHub Pages / Vercel / Netlify URL after deploying]`
-
----
-
-## What the Full Release Will Do
-
-1. **Paste & Normalize Policy Text:** Users paste public Terms of Service or Privacy Policy text (with a reminder to remove personal details).
-2. **3-Step Prompt Chaining:**
-   - **Prompt 1 (`P1` — Clause Extractor):** Splits raw legal text into thematic sections (Data Collection, Third-Party Sharing, Subscriptions/Billing, Termination, Dispute Resolution).
-   - **Prompt 2 (`P2` — Plain-Language Simplifier & Risk Flagger):** Rewrites obligations in simple English, flags risky/unclear clauses, and attaches exact quoted excerpts as evidence.
-   - **Prompt 3 (`P3` — Structured Formatter & Verification Aid):** Outputs strict JSON matching the UI schema and generates targeted questions for human reading.
-3. **Human Accuracy Verification:** Users inspect every AI-generated risk flag side-by-side with its exact highlighted quote from the original policy and mark items as verified.
+1. **Text Box & Multi-Format File Upload:** Paste policy text directly or drag-and-drop `.txt`, `.md`, `.html`, `.docx`, or `.pdf` documents (max 5 MB).
+2. **3-Step OpenAI Prompt Chaining (`P1 → P2 → P3`):**
+   - **Prompt 1 (`P1` — Clause Extractor):** Chunks long policies along paragraph boundaries and extracts verbatim clauses into 6 categories (`data_collection_and_tracking`, `third_party_sharing`, `subscriptions_and_billing`, `termination_and_suspension`, `liability_and_disputes`, `user_obligations`), rejecting non-policy inputs cleanly.
+   - **Prompt 2 (`P2` — Plain-Language Simplifier & Risk Analyzer):** Rewrites obligations at an 8th-grade reading level, flags risky/unwanted clauses with `High` / `Medium` / `Low` severity, and preserves exact supporting quotes.
+   - **Prompt 3 (`P3` — Grounding Check & Human Verification Formatter):** Audits quotes against the source policy (`exact` / `partial` / `missing`), adds targeted `human_check_prompt` instructions, and generates `questions_to_consider`.
+   - **Offline Deterministic Fallback:** Automatically runs a 3-stage deterministic analyzer when no OpenAI API key is configured.
+3. **Inline Highlight Reader & Human Verification:** Highlights all flagged clauses directly inside the source policy with severity colors (`R1`, `R2`, ...) and lets users verify each claim side-by-side or export `.md`, `.json`, or print-ready PDF reports.
 
 ---
 
-## Repository Structure (Milestone 2 Ready)
+## Repository Structure
 
 ```text
 .
-├── index.html                  # Deployable v0.1 placeholder web app (zero-build static site)
+├── index.html                    # Main web UI (upload, paste, highlight reader, verification & export)
 ├── assets/
-│   ├── css/style.css           # UI styling
-│   └── js/app.js               # Interactive demo, sample policies, prompt chain inspector & verification UI
-├── prompts/
-│   ├── v1/                     # Milestone 1 baseline single prompt
-│   ├── v2/                     # Intermediate structured JSON prompt
-│   └── final/                  # Final 3-step chained prompts (P1, P2, P3)
+│   ├── css/style.css             # Styling & print-ready PDF styles
+│   └── js/app.js                 # Frontend workflow, API client, inline highlighting & static fallback
 ├── code/
-│   └── chain_runner_template.py # Python template for running the 3-step prompt chain (uses env vars, no keys stored)
+│   ├── app_server.py             # Flask server & REST API (/api/health, /api/samples, /api/extract-file, /api/analyze)
+│   ├── prompt_chain.py           # OpenAI / OpenAI-compatible 3-step chain + chunking + offline fallback
+│   ├── file_parser.py            # .txt, .md, .html, .docx, and .pdf text extraction
+│   ├── chain_runner_template.py  # CLI/library wrapper for the 3-step prompt chain
+│   └── evaluate_prompts.py       # 10-case rubric evaluator & v1/v2/v3 comparison runner
+├── prompts/
+│   ├── v1/baseline_prompt.md     # Milestone 1 baseline single prompt
+│   ├── v2/structured_prompt.md   # Intermediate single-pass structured JSON prompt
+│   └── final/                    # Final 3-step chained prompts (P1, P2, P3)
 ├── test-data/
-│   └── sample_policies.json    # Sample Normal, Edge, and Invalid policy test inputs
+│   ├── sample_policies.json      # 10 benchmark cases (6 Normal, 3 Edge, 1 Invalid)
+│   └── evaluation_summary.json   # Latest automated evaluation metrics
+├── tests/
+│   └── test_tc_buster.py         # Pytest unit & integration tests
 ├── docs/
-│   └── architecture.md         # Workflow, task decomposition, I/O flow & architecture Mermaid diagrams
-├── CHANGELOG.md                # Dated progress log since Milestone 1
-└── README.md                   # This file
+│   ├── architecture.md           # Workflow & system architecture Mermaid diagrams
+│   └── evaluation_results.md     # Markdown evaluation report across all 10 cases
+├── requirements.txt              # Python dependencies
+├── .env.example                  # Sample environment variables (never commit .env)
+└── CHANGELOG.md                  # Project progress log
 ```
 
 ---
 
-## How to Open & Run Locally
+## How to Run Locally
 
-### Option 1: Open the Static Web App Directly
-Because v0.1 is a zero-build static site, you can run a local preview server using Python:
-
+### 1. Install Dependencies
 ```bash
-python -m http.server 8000
+pip install -r requirements.txt
 ```
 
-Then open `http://localhost:8000` in your browser.
+### 2. Configure OpenAI API Key (Optional)
+Create a `.env` file (ignored by Git) or set environment variables, or paste a session key in the UI:
+```bash
+# Windows PowerShell
+$env:OPENAI_API_KEY="sk-..."
+$env:OPENAI_MODEL="gpt-4o-mini"
+```
+If no key is set, T&C Buster runs in **Offline 3-Step Deterministic Fallback** mode.
 
-### Option 2: Deploy Free as a Placeholder Site
-- **GitHub Pages:** Push this repository to GitHub → **Settings → Pages → Deploy from a branch (`main` / `root`)**.
-- **Netlify / Vercel:** Import the GitHub repository with no build command and publish directory `.` (root).
+### 3. Start the Web Application
+```bash
+python code/app_server.py
+```
+Then open `http://127.0.0.1:8000` in your browser.
 
----
-
-## Team Members
-
-> Fill in your details before Milestone 2 submission:
-
-| Enrollment No. | Name | Role |
-|---|---|---|
-| `[S24CSEUXXXX]` | `[Member 1]` | Prompt Design & Chaining |
-| `[S24CSEUXXXX]` | `[Member 2]` | Frontend UI & Verification UX |
-| `[S24CSEUXXXX]` | `[Member 3]` | Testing, Edge Cases & Documentation |
+### 4. Run Tests & Evaluation
+```bash
+python -m pytest -v
+python code/evaluate_prompts.py --mode offline --write-report
+```

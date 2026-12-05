@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>T&amp;C Buster — AI-Powered Terms &amp; Conditions Simplifier (v0.1 Preview)</title>
+  <title>T&amp;C Buster — AI-Powered Terms &amp; Conditions Simplifier</title>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <!-- Top Release Banner -->
   <div class="release-banner" role="region" aria-label="Release status">
     <div class="container banner-inner">
-      <span class="badge badge-preview">v0.1 Placeholder Release</span>
-      <p>
-        <strong>First Release Overview:</strong> Demonstrates the full-release interface using
-        <strong>3-Step Prompt Chaining</strong>, <strong>Structured JSON Output</strong>, and
-        <strong>Human Accuracy Verification</strong>. Sample policies use pre-generated chain outputs;
-        custom pasted text runs a client-side preview until live LLM backend integration.
+      <span class="badge badge-preview" id="backend-status-badge">T&amp;C Buster v1.0</span>
+      <p id="backend-status-text">
+        <strong>3-Step OpenAI Prompt Chaining</strong> (<code>P1 → P2 → P3</code>),
+        <strong>File Upload</strong> (<code>.txt</code>, <code>.md</code>, <code>.html</code>, <code>.docx</code>, <code>.pdf</code>),
+        <strong>Inline Risk Highlighting</strong>, and <strong>Human Verification</strong>.
       </p>
     </div>
   </div>
@@ -31,8 +30,8 @@
         </div>
       </div>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#workspace">Interactive Preview</a>
-        <a href="#how-it-works">How Full Release Works</a>
+        <a href="#workspace">Analyzer</a>
+        <a href="#how-it-works">Capabilities</a>
         <a href="#prompt-chain">Prompt Chain</a>
       </nav>
     </div>
@@ -46,13 +45,13 @@
           <p class="eyebrow">SCSE4041 Mini Project · Plain-Language Legal Literacy</p>
           <h1>Understand what you agree to, before you click “Accept”.</h1>
           <p class="lead">
-            Ordinary users rarely have time to decode dense legal agreements. T&amp;C Buster breaks down
-            Terms of Service and Privacy Policies into plain-English summaries, evidence-backed risk
-            flags, and a human-reading checklist so every AI claim can be verified against exact text.
+            Paste any Terms of Service or Privacy Policy—or upload a <code>.pdf</code>, <code>.docx</code>,
+            <code>.html</code>, <code>.md</code>, or <code>.txt</code> document—to get a plain-English summary,
+            highlighted risky conditions, and a quote-verified checklist for human review.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#workspace">Try Interactive Preview</a>
-            <a class="btn btn-secondary" href="#how-it-works">View Full-Release Roadmap</a>
+            <a class="btn btn-primary" href="#workspace">Analyze a Policy</a>
+            <a class="btn btn-secondary" href="#prompt-chain">Inspect 3-Step Prompt Chain</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Core techniques overview">
@@ -61,22 +60,22 @@
             <li>
               <span class="step-pill">01</span>
               <div>
-                <strong>Prompt Chaining</strong>
-                <p>Separates clause extraction, plain-language risk analysis, and quote verification into 3 focused LLM steps.</p>
+                <strong>Prompt Chaining (P1 → P2 → P3)</strong>
+                <p>Separates verbatim clause extraction, 8th-grade risk simplification, and quote verification across OpenAI calls.</p>
               </div>
             </li>
             <li>
               <span class="step-pill">02</span>
               <div>
-                <strong>Structured Output</strong>
-                <p>Produces predictable JSON covering Summary, Obligations, Risk Flags with severity, and Questions.</p>
+                <strong>Structured JSON Outputs</strong>
+                <p>Produces predictable schemas covering Summary, Obligations, Severity-Ranked Risk Flags, and Questions.</p>
               </div>
             </li>
             <li>
               <span class="step-pill">03</span>
               <div>
                 <strong>Human Accuracy Check</strong>
-                <p>Matches each risk flag to its exact source quote so humans can verify accuracy in seconds.</p>
+                <p>Highlights every flagged quote directly inside the source policy so humans can verify accuracy in seconds.</p>
               </div>
             </li>
           </ul>
@@ -84,22 +83,69 @@
       </div>
     </section>
 
-    <!-- Main Interactive Placeholder Workspace -->
+    <!-- Main Interactive Workspace -->
     <section id="workspace" class="workspace-section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Interactive Prototype Workspace</h2>
+            <h2>Policy Simplifier &amp; Risk Highlighter</h2>
             <p class="muted">
-              Load a sample policy or paste your own text to preview the full-release workflow.
+              Upload a document, paste policy text, or pick one of the 10 benchmark test cases.
             </p>
           </div>
-          <div class="sample-pills" role="group" aria-label="Load sample policy">
-            <span class="muted small-label">Samples:</span>
-            <button type="button" class="pill-btn is-active" data-sample="T01">Social App Privacy</button>
-            <button type="button" class="pill-btn" data-sample="T02">SaaS Auto-Renewal</button>
-            <button type="button" class="pill-btn" data-sample="T03">Short Edge Case</button>
-            <button type="button" class="pill-btn" data-sample="T04">Invalid Input</button>
+          <div class="sample-pills" role="group" aria-label="Load benchmark test case">
+            <span class="muted small-label">Quick Samples:</span>
+            <button type="button" class="pill-btn is-active" data-sample="T01">T01 Social App</button>
+            <button type="button" class="pill-btn" data-sample="T02">T02 SaaS Billing</button>
+            <button type="button" class="pill-btn" data-sample="T03">T03 Edge</button>
+            <button type="button" class="pill-btn" data-sample="T04">T04 Invalid</button>
+            <label for="sample-select" class="sr-only">All 10 test cases</label>
+            <select id="sample-select" class="sample-select" aria-label="Select any of the 10 test cases">
+              <option value="">All 10 Test Cases…</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- OpenAI / Engine Settings Bar -->
+        <div class="engine-bar" aria-label="AI Engine Settings">
+          <div class="engine-field">
+            <label for="provider-select">Provider (Gemini / OpenAI-Compatible)</label>
+            <select id="provider-select">
+              <option value="default">Server Default</option>
+              <option value="gemini">Google Gemini (Free AI Studio Key)</option>
+              <option value="groq">Groq (Free API Key)</option>
+              <option value="ollama">Ollama (Free Local LLM)</option>
+              <option value="openrouter">OpenRouter (Free Models)</option>
+              <option value="openai">OpenAI (api.openai.com)</option>
+            </select>
+          </div>
+          <div class="engine-field">
+            <label for="mode-select">Engine Mode</label>
+            <select id="mode-select">
+              <option value="auto">Auto (Live LLM if key set, else Offline)</option>
+              <option value="live">Live LLM 3-Step Chain</option>
+              <option value="offline">Offline Deterministic Fallback</option>
+            </select>
+          </div>
+          <div class="engine-field">
+            <label for="model-input">Model</label>
+            <input id="model-input" type="text" value="gemini-2.5-flash" placeholder="gemini-2.5-flash" list="model-presets" />
+            <datalist id="model-presets">
+              <option value="gemini-2.5-flash"></option>
+              <option value="gemini-2.5-flash-lite"></option>
+              <option value="llama-3.3-70b-versatile"></option>
+              <option value="llama3.2"></option>
+              <option value="gpt-4o-mini"></option>
+            </datalist>
+          </div>
+          <div class="engine-field engine-key-field">
+            <label for="api-key-input">Session API Key (optional, never saved)</label>
+            <input
+              id="api-key-input"
+              type="password"
+              autocomplete="off"
+              placeholder="Paste free Gemini / Groq / OpenRouter key, or 'ollama'"
+            />
           </div>
         </div>
 
@@ -127,18 +173,34 @@
         </div>
 
         <div class="workspace-grid">
-          <!-- Left Column: Policy Input & Source Highlight Reader -->
+          <!-- Left Column: File Upload, Policy Input & Source Highlight Reader -->
           <div class="panel input-panel">
             <div class="panel-header">
               <div>
-                <h3>1. Source Policy Text</h3>
+                <h3>1. Source Policy Input</h3>
                 <p class="privacy-note">
-                  Privacy reminder: Remove personal names, emails, or account numbers before pasting.
+                  Privacy reminder: Remove personal names, emails, or account numbers before submitting.
                 </p>
               </div>
               <div class="view-switch" role="tablist" aria-label="Input mode">
-                <button type="button" class="tab-btn is-active" id="tab-edit" role="tab" aria-selected="true">Edit Text</button>
+                <button type="button" class="tab-btn is-active" id="tab-edit" role="tab" aria-selected="true">Edit / Paste</button>
                 <button type="button" class="tab-btn" id="tab-reader" role="tab" aria-selected="false">Highlight Reader</button>
+              </div>
+            </div>
+
+            <!-- File Upload Dropzone -->
+            <div class="upload-zone" id="upload-zone">
+              <input
+                type="file"
+                id="policy-file-input"
+                class="sr-only"
+                accept=".txt,.md,.html,.htm,.docx,.pdf"
+              />
+              <div class="upload-zone-copy">
+                <label for="policy-file-input" class="btn btn-secondary btn-sm">Upload Policy File</label>
+                <span class="muted small-label" id="upload-status">
+                  Drag &amp; drop or choose <code>.txt</code>, <code>.md</code>, <code>.html</code>, <code>.docx</code>, or <code>.pdf</code> (max 5 MB)
+                </span>
               </div>
             </div>
 
@@ -147,7 +209,7 @@
               <textarea
                 id="policy-input"
                 rows="15"
-                placeholder="Paste a Terms of Service or Privacy Policy excerpt here..."
+                placeholder="Paste a Terms of Service or Privacy Policy excerpt here, or upload a file above..."
               ></textarea>
             </div>
 
@@ -157,7 +219,7 @@
               <span id="char-count" class="muted small-label">0 characters</span>
               <div class="action-group">
                 <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
-                <button type="button" id="analyze-btn" class="btn btn-primary">Run Simplifier Preview</button>
+                <button type="button" id="analyze-btn" class="btn btn-primary">Simplify &amp; Flag Risks</button>
               </div>
             </div>
           </div>
@@ -166,12 +228,13 @@
           <div class="panel output-panel">
             <div class="panel-header">
               <div>
-                <h3>2. Structured Analysis &amp; Verification</h3>
-                <p id="mode-indicator" class="muted small-label">Showing pre-generated 3-step chain output for sample T01</p>
+                <h3>2. Plain Summary &amp; Risk Flags</h3>
+                <p id="mode-indicator" class="muted small-label">Ready</p>
               </div>
               <div class="view-switch" role="tablist" aria-label="Output format">
                 <button type="button" class="tab-btn is-active" id="tab-cards" role="tab" aria-selected="true">Readable View</button>
                 <button type="button" class="tab-btn" id="tab-json" role="tab" aria-selected="false">Structured JSON</button>
+                <button type="button" class="tab-btn" id="tab-trace" role="tab" aria-selected="false">Chain Trace</button>
               </div>
             </div>
 
@@ -186,44 +249,53 @@
               </div>
             </div>
 
+            <div id="error-banner" class="error-banner hidden" role="alert"></div>
             <div id="cards-view" class="output-scroll" aria-live="polite"></div>
             <pre id="json-view" class="json-box hidden" aria-live="polite"></pre>
+            <pre id="trace-view" class="json-box hidden" aria-live="polite"></pre>
 
-            <p class="disclaimer-bar">
-              Informational plain-language summary only — not legal advice. Always confirm highlighted quotes directly.
-            </p>
+            <div class="panel-footer output-footer">
+              <p class="disclaimer-inline">
+                Informational plain-language summary only — not legal advice. Verify highlighted quotes directly.
+              </p>
+              <div class="action-group">
+                <button type="button" id="export-md-btn" class="btn btn-ghost btn-sm">Export .md</button>
+                <button type="button" id="export-json-btn" class="btn btn-ghost btn-sm">Export .json</button>
+                <button type="button" id="print-btn" class="btn btn-ghost btn-sm">Print / PDF</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Full-Release Roadmap Section -->
+    <!-- Capabilities & Architecture Section -->
     <section id="how-it-works" class="roadmap-section">
       <div class="container">
-        <h2>What the Full Release Will Include</h2>
+        <h2>Core System Capabilities</h2>
         <p class="muted section-sub">
-          This v0.1 deployment acts as our public placeholder and architecture preview while backend LLM chaining and evaluation expand across upcoming milestones.
+          Designed for transparent consumer legal literacy: document upload, multi-step OpenAI prompt chaining, inline risk highlighting, and human-in-the-loop verification.
         </p>
         <div class="roadmap-grid">
           <article class="roadmap-card">
-            <span class="status-tag status-ready">Built in v0.1</span>
-            <h3>Structured Output &amp; UI</h3>
-            <p>Consistent schema for plain-language summaries, obligations, severity-ranked risk flags, and JSON inspection.</p>
+            <span class="status-tag status-ready">Active</span>
+            <h3>Multi-Format Upload</h3>
+            <p>Upload <code>.txt</code>, <code>.md</code>, <code>.html</code>, <code>.docx</code>, or <code>.pdf</code> files directly or paste raw policy text.</p>
           </article>
           <article class="roadmap-card">
-            <span class="status-tag status-ready">Built in v0.1</span>
-            <h3>Human Quote Verification</h3>
-            <p>One-click quote locator highlights AI-referenced clauses inside the original policy alongside a verification checklist.</p>
+            <span class="status-tag status-ready">Active</span>
+            <h3>OpenAI 3-Step Chain</h3>
+            <p>Executes <code>P1 → P2 → P3</code> with section chunking for long agreements and an automatic offline fallback.</p>
           </article>
           <article class="roadmap-card">
-            <span class="status-tag status-next">Full Release</span>
-            <h3>Live 3-Step LLM Chaining</h3>
-            <p>Serverless API integration executing <code>P1 → P2 → P3</code> dynamically on long multi-page policies.</p>
+            <span class="status-tag status-ready">Active</span>
+            <h3>Inline Risk Highlighting</h3>
+            <p>Highlights all flagged clauses inside the Highlight Reader with High/Medium/Low severity markers and jump-to-quote links.</p>
           </article>
           <article class="roadmap-card">
-            <span class="status-tag status-next">Full Release</span>
-            <h3>Policy Upload &amp; Export</h3>
-            <p>Support for long document chunking (RAG grounding) and exporting verified plain-language reports as PDF or Markdown.</p>
+            <span class="status-tag status-ready">Active</span>
+            <h3>Verified Report Export</h3>
+            <p>Export summaries, flagged quotes, and human-check statuses to Markdown, structured JSON, or print-ready PDF.</p>
           </article>
         </div>
       </div>
@@ -235,14 +307,15 @@
         <div class="section-head">
           <div>
             <h2>Prompt Engineering Architecture</h2>
-            <p class="muted">Inspect how our single baseline prompt evolved into a 3-step verified prompt chain.</p>
+            <p class="muted">Inspect how our single baseline prompt evolved through v2 into a 3-step verified prompt chain.</p>
           </div>
         </div>
         <div class="prompt-tabs" role="tablist" aria-label="Prompt versions">
           <button type="button" class="pill-btn is-active" data-prompt="p1">P1: Clause Extractor</button>
           <button type="button" class="pill-btn" data-prompt="p2">P2: Simplifier &amp; Risk Flagger</button>
           <button type="button" class="pill-btn" data-prompt="p3">P3: Grounding &amp; Human Check</button>
-          <button type="button" class="pill-btn" data-prompt="v1">v1: Milestone 1 Baseline</button>
+          <button type="button" class="pill-btn" data-prompt="v2">v2: Single-Pass JSON</button>
+          <button type="button" class="pill-btn" data-prompt="v1">v1: Baseline Prompt</button>
         </div>
         <pre id="prompt-preview" class="prompt-code-box"></pre>
       </div>
@@ -255,7 +328,7 @@
         <strong>T&amp;C Buster</strong> · AI-Powered Terms and Conditions Simplifier · Problem ID: C18 · SCSE4041 Mini Project
       </p>
       <p class="muted">
-        Placeholder Release v0.1.0 · No personal data stored · Built for transparent human-in-the-loop verification
+        v1.0.0 · No personal data stored · Built for transparent human-in-the-loop verification
       </p>
     </div>
   </footer>

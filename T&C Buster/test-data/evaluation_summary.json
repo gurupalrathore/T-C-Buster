@@ -1,0 +1,204 @@
+{
+  "mode": "offline",
+  "model": "deterministic-3stage-fallback",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "validity_accuracy": 1.0,
+  "avg_exact_quote_ratio": 1.0,
+  "avg_category_recall": 1.0,
+  "cases": [
+    {
+      "id": "T01",
+      "type": "Normal",
+      "title": "Social Photo App Privacy & Terms",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 5,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Data Sharing",
+        "Liability",
+        "Termination"
+      ],
+      "detected_categories": [
+        "Data Sharing",
+        "Liability",
+        "Termination",
+        "Tracking"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "type": "Normal",
+      "title": "Cloud SaaS Subscription Terms",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 4,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Subscriptions",
+        "Termination"
+      ],
+      "detected_categories": [
+        "Liability",
+        "Subscriptions",
+        "Termination"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "type": "Edge",
+      "title": "Minimal Ambiguous Clause (Edge Case)",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 2,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Data Sharing"
+      ],
+      "detected_categories": [
+        "Data Sharing",
+        "Termination"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "type": "Invalid",
+      "title": "Non-Policy Input (Invalid Case)",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 0,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [],
+      "detected_categories": [],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "type": "Normal",
+      "title": "E-Commerce Marketplace Terms",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 3,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Liability",
+        "Subscriptions",
+        "Termination"
+      ],
+      "detected_categories": [
+        "Liability",
+        "Subscriptions",
+        "Termination"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "type": "Normal",
+      "title": "AI Workspace & Document Policy",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 2,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Liability",
+        "Tracking"
+      ],
+      "detected_categories": [
+        "Liability",
+        "Tracking"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "type": "Normal",
+      "title": "Digital Wallet & Fintech Agreement",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 3,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Liability",
+        "Subscriptions"
+      ],
+      "detected_categories": [
+        "Liability",
+        "Subscriptions"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "type": "Normal",
+      "title": "Fitness Wearable Biometric Policy",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 3,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Data Sharing",
+        "Tracking"
+      ],
+      "detected_categories": [
+        "Data Sharing",
+        "Liability",
+        "Tracking"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T09",
+      "type": "Edge",
+      "title": "Contradictory & Truncated Excerpt (Edge Case)",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 1,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [
+        "Data Sharing"
+      ],
+      "detected_categories": [
+        "Data Sharing"
+      ],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "type": "Edge",
+      "title": "Low-Risk Minimal Privacy Notice (Edge Case)",
+      "validity_match": true,
+      "schema_compliant": true,
+      "flags_count": 0,
+      "exact_quote_ratio": 1.0,
+      "expected_categories": [],
+      "detected_categories": [],
+      "category_recall": 1.0,
+      "non_hallucination": true,
+      "passed": true
+    }
+  ]
+}
