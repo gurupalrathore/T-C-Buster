@@ -75,9 +75,9 @@ python code/app_server.py
 Then open `http://127.0.0.1:8000` in your browser.
 
 ### 4. Deploy to Vercel (Full Stack with Flask Serverless Backend)
-This repository uses Vercel's native Flask entrypoint (`app.py`, `pyproject.toml`, and `vercel.json`):
-1. Push the repository root (`app.py`, `pyproject.toml`, `vercel.json`, `requirements.txt`, `index.html`, `assets/`, `code/`, `prompts/`, `test-data/`) to GitHub.
-2. In **Vercel Project → Settings → Build & Deployment**, keep **Framework Preset** as **Flask** (or auto-detected), **Root Directory** empty / `.`, and **Output Directory** override **off**.
+This repository uses `api/index.py` and `vercel.json` to run the Flask application on Vercel:
+1. Push the repository root (`api/index.py`, `vercel.json`, `.vercelignore`, `requirements.txt`, `index.html`, `assets/`, `code/`, `prompts/`, `test-data/`) to GitHub.
+2. In **Vercel Project → Settings → Build & Deployment**, set **Framework Preset** to **Other**, keep **Root Directory** empty / `.`, and leave **Output Directory** override **off**.
 3. In **Vercel Project → Settings → Environment Variables**, optionally add:
    - `GEMINI_API_KEY` (free Google AI Studio key) and `GEMINI_MODEL=gemini-2.5-flash`, **or**
    - `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` (e.g., Groq or OpenAI).
