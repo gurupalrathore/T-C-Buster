@@ -367,7 +367,7 @@ class TestFlaskEndpoints:
         assert len(data["result"]["risk_flags"]) >= 1
 
     def test_vercel_entrypoint_exports_flask_app(self) -> None:
-        from api.index import app as vercel_app
+        from app import app as vercel_app
 
         client = vercel_app.test_client()
         assert client.get("/").status_code == 200
